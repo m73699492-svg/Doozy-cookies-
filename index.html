@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b3828">
+<title>DOOZY COOKIS🍪</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:#39251b;font-family:Arial,Tahoma,sans-serif;
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.78) 0 2px,transparent 3px),
+  radial-gradient(ellipse at 88% 32%,rgba(255,255,255,.62) 0 3px,transparent 4px),
+  radial-gradient(ellipse at 28% 78%,rgba(255,255,255,.55) 0 2px,transparent 3px),
+  linear-gradient(135deg,#f8ead9 0%,#f4dfc8 48%,#ead0b5 100%);
+ background-size:44px 44px,60px 60px,72px 72px,auto;
+ background-attachment:fixed;
+}
+header{
+ background:linear-gradient(135deg,#3d241b 0%,#70432d 55%,#986344 100%);
+ color:#fff;text-align:center;padding:22px 12px;
+ box-shadow:0 5px 20px rgba(64,35,22,.2);
+ border-bottom:3px solid #d5a879;
+}
+header h1{margin:0;font-size:27px;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+header p{margin:7px 0 0;color:#f7e4d1;font-size:13px}
+main{max-width:650px;margin:auto;padding:14px}
+h2{font-size:18px;margin:12px 0;color:#603a28}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product{
+ border:1px solid rgba(153,103,68,.24);
+ background:linear-gradient(145deg,#fffdf9,#f8eee3);
+ border-radius:17px;padding:15px 10px;text-align:center;min-height:96px;
+ cursor:pointer;color:#39251b;box-shadow:0 5px 14px rgba(83,49,29,.08);
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.product:active{transform:scale(.98);background:#f9e9d8}
+.product strong{display:block;font-size:15px;margin-bottom:8px}
+.price{color:#995b35;font-weight:bold}
+.panel{
+ background:rgba(255,252,247,.94);backdrop-filter:blur(8px);
+ border:1px solid rgba(166,119,82,.24);border-radius:18px;padding:15px;
+ margin-top:14px;box-shadow:0 7px 22px rgba(83,49,29,.09);
+}
+.empty{color:#88796f;text-align:center;padding:14px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee4da}
+.item:last-child{border:0}
+.item-name{flex:1;font-size:14px}
+.controls{display:flex;align-items:center;gap:8px}
+.small{border:0;border-radius:9px;background:#efddca;color:#68432e;padding:6px 11px;font-size:17px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;margin-top:12px;color:#603a28}
+button.primary{width:100%;border:0;border-radius:13px;background:linear-gradient(135deg,#543222,#865337);color:white;padding:14px;font-size:17px;font-weight:bold;margin-top:14px;cursor:pointer;box-shadow:0 4px 12px rgba(83,49,29,.18)}
+button.secondary{width:100%;border:1px solid #c8a88c;border-radius:12px;background:#fffaf4;color:#70452d;padding:11px;font-size:14px;margin-top:8px;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:linear-gradient(145deg,#f9eee2,#f1dfcc);border:1px solid #ead7c4;border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:21px;margin-top:5px;color:#75472f}
+.note{font-size:12px;color:#85766b;text-align:center;margin:12px 0}
+
+.report-card{background:linear-gradient(145deg,#fffaf4,#f5e8da);border:1px solid #ead7c4;border-radius:13px;padding:12px;margin:9px 0}
+.report-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:bold;color:#603a28;margin-bottom:8px}
+.report-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.report-metric{background:rgba(255,255,255,.7);border-radius:9px;padding:8px;font-size:12px;color:#766052}
+.report-metric b{display:block;color:#75472f;font-size:15px;margin-top:4px}
+.report-items{font-size:12px;color:#766052;line-height:1.8;margin-top:8px}
+
+input{accent-color:#865337}
+@media(hover:hover){.product:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(83,49,29,.13);border-color:#c99b73}}
+</style>
+</head>
+<body>
+<header><h1>DOOZY COOKIS🍪</h1><p>كاشير بسيط وسريع</p></header>
+<main>
+<h2>اختار الصنف</h2>
+<div class="products" id="products"></div>
+
+
+
+<section class="panel">
+<h2>الطلب الحالي</h2>
+<div id="cart"><div class="empty">لسه مفيش أصناف في الطلب</div></div>
+<div class="total"><span>الإجمالي</span><span id="total">0 جنيه</span></div>
+<button class="primary" id="confirm">تأكيد الطلب</button>
+<button class="secondary" id="clear">مسح الطلب الحالي</button>
+</section>
+
+<section class="panel">
+<h2>سجل الأوردرات بالتاريخ</h2>
+<div id="history"><div class="empty">لسه مفيش أوردرات مسجلة</div></div>
+</section>
+
+<section class="panel">
+<h2>مبيعات اليوم</h2>
+<div class="stats">
+<div class="stat">عدد الطلبات<b id="orders">0</b></div>
+<div class="stat">إجمالي المبيعات<b id="sales">0 جنيه</b></div>
+<div class="stat">إجمالي الأرباح<b id="profit">0 جنيه</b></div>
+</div>
+<h2 style="margin-top:18px">عدد القطع المباعة من كل صنف اليوم</h2>
+<div id="soldBreakdown"><div class="empty">مفيش مبيعات لسه</div></div>
+<button class="secondary" id="reset">بدء يوم جديد (تصفير المبيعات)</button>
+<p class="note">الطلبات والمبيعات محفوظة على نفس الموبايل والمتصفح.</p>
+</section>
+
+<section class="panel">
+<h2>تقارير المبيعات اليومية والشهرية</h2>
+<p class="note">التقارير دي بتجمع كل الأوردرات المسجلة بالتاريخ، ومش بتتمسح عند بدء يوم جديد.</p>
+<h2>ملخص الأيام</h2>
+<div id="dailyReports"><div class="empty">لسه مفيش مبيعات مسجلة</div></div>
+<h2 style="margin-top:18px">ملخص الشهور</h2>
+<div id="monthlyReports"><div class="empty">لسه مفيش مبيعات مسجلة</div></div>
+</section>
+
+<section class="panel">
+<h2>المخزن</h2>
+<p class="note">اكتب الكمية الموجودة حاليًا من كل صنف. الكاشير هيخصم الكمية تلقائيًا بعد تأكيد الأوردر.</p>
+<div id="inventory"></div>
+</section>
+</main>
+<script>
+const menu = [
+ ["كوكيز شوكليت",50],["كوكيز دبل شوكلت",95],
+ ["كوكيز كيندر",60],["كوكيز دبل كيندر",115],
+ ["كوكيز فراولة آيس كريم",85],["كوكيز فراولة آيس كريم دبل",165],
+ ["إضافة شوكولاتة",20],["إضافة كيندر",20],["إضافة مربى فراولة",20],["إضافة آيس كريم",20]
+];
+const $ = id => document.getElementById(id);
+let cart = {};
+let editingOrderId = null;
+let daily = loadDaily();
+let orderHistory = loadHistory();
+let inventory = loadInventory();
+let unitCosts = loadUnitCosts();
+function loadUnitCosts(){
+ try{
+  const x=JSON.parse(localStorage.getItem("doozy_unit_costs_v1")||"null");
+  return x && typeof x==="object" ? x : {};
+ }catch(e){return {};}
+}
+function saveUnitCosts(){localStorage.setItem("doozy_unit_costs_v1",JSON.stringify(unitCosts));}
+function loadInventory(){
+ try{
+  const x=JSON.parse(localStorage.getItem("doozy_inventory_v1")||"null");
+  if(x && typeof x==="object") return x;
+ }catch(e){}
+ return {};
+}
+function saveInventory(){localStorage.setItem("doozy_inventory_v1",JSON.stringify(inventory));}
+function loadDaily(){
+ try{
+  const x=JSON.parse(localStorage.getItem("doozy_daily_v1")||"null");
+  if(x && Number.isFinite(x.sales) && Number.isFinite(x.orders)) return {...x,profit:Number(x.profit)||0,sold:(x.sold && typeof x.sold==="object")?x.sold:{}};
+ }catch(e){}
+ return {sales:0,orders:0,profit:0,sold:{}};
+}
+function loadHistory(){
+ try{
+  const x=JSON.parse(localStorage.getItem("doozy_orders_v1")||"[]");
+  return Array.isArray(x)?x:[];
+ }catch(e){return [];}
+}
+function save(){localStorage.setItem("doozy_daily_v1",JSON.stringify(daily));}
+function saveHistory(){localStorage.setItem("doozy_orders_v1",JSON.stringify(orderHistory));}
+function money(n){return Math.round(n*100)/100+" جنيه";}
+function renderProducts(){
+ $("products").innerHTML="";
+ menu.forEach(([name,price],i)=>{
+  const b=document.createElement("button");
+  b.className="product";
+  const strong=document.createElement("strong");strong.textContent=name;
+  const span=document.createElement("span");span.className="price";span.textContent=price+" جنيه";
+  b.append(strong,span);b.addEventListener("click",()=>{cart[i]=(cart[i]||0)+1;renderCart();});
+  $("products").appendChild(b);
+ });
+}
+function renderInventory(){
+ const box=$("inventory");box.innerHTML="";
+ menu.forEach(([name],i)=>{
+  const row=document.createElement("div");row.className="item";
+  row.style.alignItems="center";
+  const label=document.createElement("div");label.className="item-name";label.textContent=name;
+  const fields=document.createElement("div");
+  fields.style.cssText="display:flex;flex-direction:column;gap:5px;min-width:105px";
+  const qty=document.createElement("input");
+  qty.type="number";qty.min="0";qty.step="1";qty.inputMode="numeric";
+  qty.value=Math.max(0,Math.floor(Number(inventory[i])||0));
+  qty.placeholder="الكمية";
+  qty.title="الكمية الموجودة في المخزن";
+  qty.style.cssText="width:100%;padding:8px;border:1px solid #d9c7b7;border-radius:8px;font-size:14px;text-align:center";
+  qty.addEventListener("change",()=>{
+   const value=Math.max(0,Math.floor(Number(qty.value)||0));
+   inventory[i]=value;qty.value=value;saveInventory();
+  });
+  const cost=document.createElement("input");
+  cost.type="number";cost.min="0";cost.step="0.01";cost.inputMode="decimal";
+  cost.value=Math.max(0,Number(unitCosts[i])||0);
+  cost.placeholder="تكلفة القطعة";
+  cost.title="تكلفة القطعة عليك بالجنيه";
+  cost.style.cssText="width:100%;padding:8px;border:1px solid #d9c7b7;border-radius:8px;font-size:14px;text-align:center";
+  cost.addEventListener("change",()=>{
+   const value=Math.max(0,Number(cost.value)||0);
+   unitCosts[i]=value;cost.value=value;saveUnitCosts();
+  });
+  fields.append(qty,cost);
+  const labels=document.createElement("div");
+  labels.style.cssText="display:flex;flex-direction:column;gap:9px;font-size:11px;color:#85766b";
+  const ql=document.createElement("span");ql.textContent="قطعة";
+  const cl=document.createElement("span");cl.textContent="تكلفة بالجنيه";
+  labels.append(ql,cl);
+  row.append(label,fields,labels);box.appendChild(row);
+ });
+}
+function renderCart(){
+ const box=$("cart");box.innerHTML="";
+ const keys=Object.keys(cart).filter(k=>cart[k]>0);
+ if(!keys.length){box.innerHTML='<div class="empty">لسه مفيش أصناف في الطلب</div>';}
+ let total=0;
+ keys.forEach(k=>{
+  const [name,price]=menu[Number(k)],qty=cart[k];total+=price*qty;
+  const row=document.createElement("div");row.className="item";
+  const label=document.createElement("div");label.className="item-name";label.textContent=name+" — "+price+" جنيه";
+  const controls=document.createElement("div");controls.className="controls";
+  const minus=document.createElement("button");minus.className="small";minus.textContent="−";
+  minus.setAttribute("aria-label","تقليل الكمية");minus.onclick=()=>{cart[k]--;if(cart[k]<=0)delete cart[k];renderCart();};
+  const count=document.createElement("b");count.textContent=qty;
+  const plus=document.createElement("button");plus.className="small";plus.textContent="+";
+  plus.setAttribute("aria-label","زيادة الكمية");plus.onclick=()=>{cart[k]++;renderCart();};
+  controls.append(minus,count,plus);row.append(label,controls);box.append(row);
+ });
+ $("total").textContent=money(total);
+}
+function renderStats(){
+ $("orders").textContent=daily.orders;
+ $("sales").textContent=money(daily.sales);
+ $("profit").textContent=money(daily.profit||0);
+ const box=$("soldBreakdown");box.innerHTML="";
+ let hasSales=false;
+ menu.forEach(([name],i)=>{
+  const qty=Math.max(0,Number((daily.sold||{})[i])||0);
+  if(qty>0)hasSales=true;
+  const row=document.createElement("div");row.className="item";
+  const label=document.createElement("span");label.className="item-name";label.textContent=name;
+  const count=document.createElement("b");count.textContent=qty+" قطعة";
+  row.append(label,count);box.appendChild(row);
+ });
+ if(!hasSales)box.innerHTML='<div class="empty">مفيش مبيعات لسه</div>';
+}
+
+function renderPeriodReports(){
+ const dailyBox=$("dailyReports"),monthlyBox=$("monthlyReports");
+ if(!dailyBox || !monthlyBox)return;
+ const byDay={},byMonth={};
+ orderHistory.forEach(order=>{
+  const day=String(order.date||"غير محدد");
+  const month=day.length>=7?day.slice(0,7):"غير محدد";
+  const profit=Number.isFinite(Number(order.profit))
+   ? Number(order.profit)
+   : (order.items||[]).reduce((s,item)=>s+(Number(item.price||0)-Number(item.cost||0))*Number(item.qty||0),0);
+  [[byDay,day],[byMonth,month]].forEach(([group,key])=>{
+   if(!group[key])group[key]={sales:0,profit:0,orders:0,pieces:0,items:{}};
+   const r=group[key];r.sales+=Number(order.total)||0;r.profit+=profit;r.orders++;
+   (order.items||[]).forEach(item=>{
+    const qty=Math.max(0,Number(item.qty)||0);r.pieces+=qty;
+    r.items[item.name]=(r.items[item.name]||0)+qty;
+   });
+  });
+ });
+ const moneyValue=n=>money(Math.round((Number(n)||0)*100)/100);
+ function draw(box,groups){
+  box.innerHTML="";
+  const keys=Object.keys(groups).sort((a,b)=>b.localeCompare(a));
+  if(!keys.length){box.innerHTML='<div class="empty">لسه مفيش مبيعات مسجلة</div>';return;}
+  keys.forEach(key=>{
+   const r=groups[key],card=document.createElement("div");card.className="report-card";
+   const head=document.createElement("div");head.className="report-head";
+   const date=document.createElement("span");date.textContent=key;
+   const orders=document.createElement("span");orders.textContent=r.orders+" أوردر";
+   head.append(date,orders);
+   const metrics=document.createElement("div");metrics.className="report-metrics";
+   [["إجمالي المبيعات",moneyValue(r.sales)],["إجمالي الأرباح",moneyValue(r.profit)],
+    ["عدد القطع المباعة",r.pieces+" قطعة"],["عدد الأوردرات",r.orders+" أوردر"]]
+   .forEach(([label,value])=>{
+    const metric=document.createElement("div");metric.className="report-metric";
+    const name=document.createElement("span");name.textContent=label;
+    const val=document.createElement("b");val.textContent=value;
+    metric.append(name,val);metrics.appendChild(metric);
+   });
+   const breakdown=document.createElement("div");breakdown.className="report-items";
+   const items=Object.entries(r.items).sort((a,b)=>b[1]-a[1]);
+   breakdown.textContent=items.length?"الأصناف: "+items.map(([name,qty])=>name+" ("+qty+")").join("، "):"مفيش أصناف مسجلة";
+   card.append(head,metrics,breakdown);box.appendChild(card);
+  });
+ }
+ draw(dailyBox,byDay);draw(monthlyBox,byMonth);
+}
+
+function renderHistory(){
+ const box=$("history");box.innerHTML="";
+ if(!orderHistory.length){box.innerHTML='<div class="empty">لسه مفيش أوردرات مسجلة</div>';return;}
+ const grouped={};
+ orderHistory.forEach(order=>{
+  const day=order.date;
+  if(!grouped[day])grouped[day]=[];
+  grouped[day].push(order);
+ });
+ Object.keys(grouped).sort((a,b)=>b.localeCompare(a)).forEach(day=>{
+  const section=document.createElement("div");
+  section.style.marginBottom="14px";
+  const heading=document.createElement("h3");
+  heading.style.cssText="font-size:15px;color:#75472f;margin:8px 0";
+  heading.textContent=day+" — "+grouped[day].length+" أوردر";
+  section.appendChild(heading);
+  grouped[day].slice().reverse().forEach(order=>{
+   const card=document.createElement("div");
+   card.style.cssText="background:#faf6f1;border-radius:10px;padding:10px;margin:7px 0";
+   const top=document.createElement("div");
+   top.style.cssText="display:flex;justify-content:space-between;gap:8px;font-weight:bold;font-size:13px";
+   const number=document.createElement("span");number.textContent="أوردر #"+order.id;
+   const time=document.createElement("span");time.textContent=order.time;
+   top.append(number,time);card.appendChild(top);
+   const details=document.createElement("div");
+   details.style.cssText="font-size:13px;color:#6f6259;margin-top:7px;line-height:1.7";
+   details.textContent=order.items.map(item=>item.name+" × "+item.qty).join("، ");
+   const amount=document.createElement("div");
+   amount.style.cssText="font-weight:bold;color:#75472f;margin-top:6px";
+   amount.textContent="الإجمالي: "+money(order.total);
+   const edit=document.createElement("button");
+   edit.className="secondary";edit.textContent="تعديل الأوردر";
+   edit.onclick=()=>startEditOrder(order.id);
+   card.append(details,amount,edit);section.appendChild(card);
+  });
+  box.appendChild(section);
+ });
+}
+function startEditOrder(id){
+ const order=orderHistory.find(o=>o.id===id);
+ if(!order)return;
+ cart={};
+ order.items.forEach(item=>{
+  const index=menu.findIndex(p=>p[0]===item.name);
+  if(index>=0)cart[index]=(cart[index]||0)+item.qty;
+ });
+ editingOrderId=id;
+ $("confirm").textContent="حفظ تعديل الأوردر";
+ renderCart();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("confirm").onclick=()=>{
+ const total=Object.keys(cart).reduce((sum,k)=>sum+menu[Number(k)][1]*cart[k],0);
+ if(total<=0){alert("اختار صنف الأول");return;}
+ const oldOrder=editingOrderId===null?null:orderHistory.find(o=>o.id===editingOrderId);
+ const oldQty={};
+ if(oldOrder){
+  oldOrder.items.forEach(item=>{
+   const index=menu.findIndex(p=>p[0]===item.name);
+   if(index>=0)oldQty[index]=(oldQty[index]||0)+item.qty;
+  });
+ }
+ const shortage=Object.keys(cart).filter(k=>(Number(inventory[k]||0)+Number(oldQty[k]||0))<cart[k]);
+ if(shortage.length){
+  const names=shortage.map(k=>menu[Number(k)][0]).join("، ");
+  alert("المخزون مش كفاية للصنف ده: "+names+"\\nراجع كميات المخزن قبل تأكيد الأوردر.");
+  return;
+ }
+ const now=new Date();
+ const date=oldOrder?oldOrder.date:now.toLocaleDateString("en-CA");
+ const time=oldOrder?oldOrder.time:now.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+ const items=Object.keys(cart).map(k=>({
+  name:menu[Number(k)][0],
+  qty:cart[k],
+  price:menu[Number(k)][1],
+  cost:Math.max(0,Number(unitCosts[k])||0)
+ }));
+ const orderProfit=items.reduce((sum,item)=>sum+(item.price-item.cost)*item.qty,0);
+ if(oldOrder){
+  daily.sales-=oldOrder.total;
+  daily.profit=(daily.profit||0)-(Number(oldOrder.profit)||0);
+  Object.keys(oldQty).forEach(k=>{
+   daily.sold[k]=Math.max(0,(Number(daily.sold[k])||0)-oldQty[k]);
+  });
+  orderHistory=orderHistory.map(o=>o.id===editingOrderId
+   ? {...o,total,profit:orderProfit,items}
+   : o);
+ }else{
+  orderHistory.push({id:orderHistory.reduce((m,o)=>Math.max(m,Number(o.id)||0),0)+1,date,time,total,profit:orderProfit,items});
+  daily.orders++;
+ }
+ Object.keys(oldQty).forEach(k=>{inventory[k]=Number(inventory[k]||0)+oldQty[k];});
+ Object.keys(cart).forEach(k=>{inventory[k]=Number(inventory[k]||0)-cart[k];});
+ if(!daily.sold || typeof daily.sold!=="object")daily.sold={};
+ Object.keys(cart).forEach(k=>{daily.sold[k]=(Number(daily.sold[k])||0)+cart[k];});
+ daily.sales+=total;
+ daily.profit=(daily.profit||0)+orderProfit;
+ saveHistory();saveInventory();save();renderInventory();renderStats();renderHistory();renderPeriodReports();
+ cart={};editingOrderId=null;$("confirm").textContent="تأكيد الطلب";renderCart();
+ alert(oldOrder?"تم حفظ تعديل الأوردر وتحديث المخزن والمبيعات 🍪":"تم تسجيل الأوردر بالتاريخ والوقت 🍪");
+};
+$("clear").onclick=()=>{
+ cart={};editingOrderId=null;$("confirm").textContent="تأكيد الطلب";renderCart();
+};
+$("reset").onclick=()=>{
+ if(!confirm("متأكد إنك عايز تصفّر مبيعات اليوم وتبدأ يوم جديد؟"))return;
+ daily={sales:0,orders:0,profit:0,sold:{}};save();renderStats();
+};
+renderProducts();renderInventory();renderCart();renderStats();renderHistory();renderPeriodReports();
+</script>
+</body>
+</html>
